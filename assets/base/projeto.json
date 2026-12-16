@@ -1,0 +1,17 @@
+{
+  "id": "prototipo",
+  "nome": "Protótipo",
+  "aviso": "Protótipo de estudo. Os dados são fictícios e nada é enviado.",
+  "idiomas": ["pt"],
+  "moeda": "BRL",
+  "aparelho": "iphone",
+  "tela": [375, 812],
+  "hora": "9:41",
+  "inicio": "home",
+  "chat": true,
+  "textosChat": { "saudacao": "Como posso ajudar?", "vazio": "Escreva sua pergunta", "sabe": "seus pedidos e gastos" },
+  "grupos": [["exemplo", "Exemplos da base"], ["conversa", "Conversa"]],
+  "fonte": { "familia": "", "arquivos": {}, "forte": 500 },
+  "tema": "escuro",
+  "cores": {}
+}

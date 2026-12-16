@@ -1,0 +1,9 @@
+# id|frases separadas por ";"       ou       anterior > esperado|frases       (explicação no topo de frases.mjs)
+c2|repete meu pedido;quero o mesmo de novo;reorder
+c2 > c3|sim;pode confirmar;confirma
+c2 > ok|não
+c2 > nao|e se eu confirmar, quanto sobra?
+c1|quanto eu gastei;gastos;gstos do mes;minhas despesas;how much did I spend
+ok|obrigado;valeu
+oi|oi;bom dia;o que você faz?
+nao|me conta uma piada;qual a previsão do tempo;cancela meu pedido
