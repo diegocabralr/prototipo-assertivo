@@ -9,6 +9,8 @@ const tr=s=>{const m=/^([a-z_]+)(?: (left|right|top|bottom))?, (\d+) ms, (.+)$/.
 const D={nome:PJ.nome||M.origem||'Protótipo',tela:M.tela,ini:M.inicios[0]?.n||[...M.telas.keys()][0],telas:Object.fromEntries([...M.telas.values()].map(t=>[t.n,{n:t.n,nome:t.nome,w:t.w,h:t.h,folha:t.folha,fora:/fecha ao tocar fora/.test(t.notas)||!t.ligas.some(l=>l.para==='fecha'),escuro:/escurece/.test(t.notas),fixos:t.fixos.filter(f=>f.y>=0),
   ligas:t.ligas.filter(l=>!['muda','rola'].includes(l.acao)).map(l=>({para:l.para,el:l.el,c:l.cx,espera:l.gat==='espera'?l.ms||1:0,acao:l.acao,t:tr(l.tr)})),
   img:img[t.n]?`data:image/${path.extname(img[t.n]).slice(1).replace('jpg','jpeg')};base64,${fs.readFileSync(img[t.n]).toString('base64')}`:''}]))};
+// modo User flow: o mesmo rascunho visto como mapa de telas ligadas (src/userflow.js), que segue a tela aberta
+const UF=(()=>{const a=path.join(R,'src','userflow.js'),b=path.join(R,'tools','userflow-rascunho.js');if(!fs.existsSync(a)||!fs.existsSync(b))return'';return'<script>'+(fs.readFileSync(a,'utf8')+'\n'+fs.readFileSync(b,'utf8')).replace(/<\/script/gi,'<\\/script')+'</script>';})();
 const html=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Rascunho · ${D.nome.replace(/[<&]/g,'')}</title><style>
 *{box-sizing:border-box;margin:0}html,body{height:100%}body{background:#ECECEA;color:#121212;font:14px/20px system-ui,-apple-system,'Segoe UI',sans-serif;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:32px;padding:16px}
 #box{position:relative;flex:none}#cel{position:absolute;left:0;top:0;transform-origin:0 0;border:12px solid #0B0B0B;border-radius:56px;box-sizing:content-box;overflow:hidden;background:#fff;isolation:isolate}
@@ -46,6 +48,6 @@ function age(l){const d=D.telas[l.para];if(l.para==='volta')volta();else if(l.pa
 function diz(l){$('#nome').textContent='"'+l.el+'" ainda não tem destino';setTimeout(mostra,1800);}
 function comeca(n=D.ini){fecha(true);hist.forEach(h=>h.e.remove());hist=[];cel.replaceChildren();const t=D.telas[n];if(t.folha){const dono=Object.values(D.telas).find(x=>x.ligas.some(l=>l.para===n));vai(dono?dono.n:D.ini);abre(n);}else vai(n);}
 $('#sel').append(...Object.values(D.telas).map(t=>new Option(t.n+' '+t.nome,t.n)));$('#sel').onchange=e=>comeca(+e.target.value);$('#vol').onclick=volta;$('#rec').onclick=()=>comeca();addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Backspace')volta();});
-comeca(D.telas[location.hash.slice(1)]?+location.hash.slice(1):D.ini);</script></body></html>`;
+comeca(D.telas[location.hash.slice(1)]?+location.hash.slice(1):D.ini);</script>${UF}</body></html>`;
 fs.writeFileSync(path.join(R,'rascunho.html'),html);const falta=[...M.telas.keys()].filter(n=>!img[n]);
 console.log(`rascunho.html ${(html.length/1048576).toFixed(1)} MB, ${M.telas.size} telas, ${M.ligas.length} ligações${falta.length?` | sem imagem: ${falta.join(', ')}`:''}`);
