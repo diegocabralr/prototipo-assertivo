@@ -1,0 +1,1 @@
+[{"id":"comprar","persona":"novo","quer":"Cliente novo quer comprar um queijo","dicas":["queijo","comprar","revisar","confirmar"],"cena":"01"},{"id":"endereco","persona":"novo","quer":"Cliente novo quer cadastrar onde recebe as compras","dicas":["endereco","conta","cadastrar","continuar","salvar"],"cena":"03"}]

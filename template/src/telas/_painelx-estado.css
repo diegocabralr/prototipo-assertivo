@@ -1,0 +1,14 @@
+/* Aba Estado do painel: prefixo .pe- */
+.pe-h{margin:16px 0 4px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--lab)}
+.pe-d{margin:0 0 4px;font-size:13px;line-height:18px;color:var(--lab)}
+.pe-tela{font-size:12px;font-weight:400;color:var(--lab);font-family:ui-monospace,monospace;margin-left:6px}
+.pe-grade{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:420px){.pe-grade{grid-template-columns:1fr 1fr}}
+.pe-card{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:12px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--ln);transition:background .15s,box-shadow .15s}
+.pe-card:hover{background:var(--w12)}
+.pe-card b{font-size:14px;line-height:20px;font-weight:600;color:var(--txt)}
+.pe-card>span{font-size:12px;line-height:16px;color:var(--lab)}
+.pe-card[aria-pressed=true]{background:var(--bg);box-shadow:inset 0 0 0 2px var(--txt)}
+.pe-ch{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.pe-ch i{font-style:normal;font-size:11px;line-height:16px;padding:0 8px;border-radius:999px;background:var(--ln);color:var(--txt)}
+.pe-cs{display:flex;flex-direction:column}

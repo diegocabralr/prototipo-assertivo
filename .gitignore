@@ -1,0 +1,8 @@
+template/index.html
+template/site/index.html
+template/tmp/
+template/conferencia/
+template/revisoes/
+template/rascunho.html
+template/figma/relatorio.md
+node_modules/

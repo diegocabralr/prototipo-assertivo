@@ -1,0 +1,40 @@
+mapa 1
+origem | Mercado (exemplo) | Fluxos | 1:1
+tela 1 | 1:10 | Início | 375x812 | rola
+tela 2 | 1:11 | Início · carregando | 375x812
+tela 3 | 1:12 | Produto | 375x812
+tela 4 | 1:13 | Quantidade | 375x420 | folha base, escurece o fundo, fecha ao tocar fora
+tela 5 | 1:14 | Revisar pedido | 375x812
+tela 6 | 1:15 | Pedidos | 375x812 | rola
+tela 7 | 1:16 | Pedidos · vazio | 375x812
+tela 8 | 1:17 | Conta | 375x812
+tela 9 | 1:18 | Endereço · CEP | 375x812
+tela 10 | 1:19 | Endereço · número | 375x812
+tela 11 | 1:20 | Endereço · conferir | 375x812
+tela 12 | 1:21 | Apagar histórico | 375x320 | folha base, escurece o fundo, fecha ao tocar fora
+inicio 1 | Mercado
+liga 1 > 3 | Item "Queijo da serra" |  | toque | vai
+liga 1 > 6 | Aba "Pedidos" | fixo base | toque | troca
+liga 1 > 8 | Aba "Conta" | fixo base | toque | troca
+liga 2 > 1 | tela toda | | espera 1200 ms | troca
+liga 3 > 4 | Botão "Comprar" | fixo base | toque | folha
+liga 3 > volta | Voltar | fixo topo | toque
+liga 4 > 5 | Botão "Revisar" |  | toque | vai
+liga 5 > 1 | Botão "Confirmar" | fixo base | toque | vai
+liga 5 > volta | Voltar | fixo topo | toque
+liga 6 > 1 | Aba "Início" | fixo base | toque | troca
+liga 6 > 8 | Aba "Conta" | fixo base | toque | troca
+liga 6 > 3 | Item "Café em grãos" |  | toque | vai
+liga 7 > 1 | Botão "Ver produtos" |  | toque | troca
+liga 8 > 9 | Item "Cadastrar endereço" |  | toque | vai
+liga 8 > 12 | Item "Apagar histórico de pedidos" |  | toque | folha
+liga 8 > 1 | Aba "Início" | fixo base | toque | troca
+liga 8 > 6 | Aba "Pedidos" | fixo base | toque | troca
+liga 9 > 10 | Botão "Continuar" | fixo base | toque | vai
+liga 9 > volta | Voltar | fixo topo | toque
+liga 10 > 11 | Botão "Continuar" | fixo base | toque | vai
+liga 10 > volta | Voltar | fixo topo | toque
+liga 11 > 8 | Botão "Salvar endereço" | fixo base | toque | vai
+liga 11 > volta | Voltar | fixo topo | toque
+liga 12 > 8 | Botão "Apagar" |  | toque | vai
+liga 12 > fecha | Botão "Manter" |  | toque

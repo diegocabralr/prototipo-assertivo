@@ -1,0 +1,77 @@
+{
+  "id": "prototipo",
+  "nome": "Mercado (exemplo)",
+  "aviso": "Protótipo de estudo. Os dados são fictícios e nada é enviado.",
+  "idiomas": [
+    "pt"
+  ],
+  "moeda": "BRL",
+  "aparelho": "iphone",
+  "tela": [
+    375,
+    812
+  ],
+  "hora": "9:41",
+  "inicio": "home",
+  "chat": true,
+  "textosChat": {
+    "saudacao": "Como posso ajudar?",
+    "vazio": "Escreva sua pergunta",
+    "sabe": "seus pedidos e gastos"
+  },
+  "grupos": [
+    [
+      "exemplo",
+      "Comprar"
+    ],
+    [
+      "conta",
+      "Conta e endereço"
+    ],
+    [
+      "conversa",
+      "Conversa"
+    ]
+  ],
+  "fonte": {
+    "familia": "",
+    "arquivos": {},
+    "forte": 500
+  },
+  "tema": "escuro",
+  "cores": {},
+  "faixas": [
+    [
+      "compra",
+      "Comprar",
+      1,
+      5
+    ],
+    [
+      "pedidos",
+      "Pedidos",
+      6,
+      7
+    ],
+    [
+      "conta",
+      "Conta e endereço",
+      8,
+      12
+    ]
+  ],
+  "preferida": {
+    "home": 1,
+    "pedidos": 6
+  },
+  "painel": {
+    "prefixos": {
+      "car": "Carregamento das telas"
+    },
+    "alias": {
+      "home": [
+        "car"
+      ]
+    }
+  }
+}

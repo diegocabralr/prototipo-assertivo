@@ -1,0 +1,16 @@
+{
+  "name": "build-prototype",
+  "owner": {
+    "name": "diegocabralr"
+  },
+  "metadata": {
+    "description": "Protótipos navegáveis de celular a partir de qualquer Figma."
+  },
+  "plugins": [
+    {
+      "name": "build-prototype",
+      "source": "./",
+      "description": "Skill e comandos para montar, ligar, revisar e publicar um protótipo navegável a partir do arquivo de design system e do arquivo de protótipo no Figma."
+    }
+  ]
+}
