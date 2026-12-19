@@ -1,0 +1,44 @@
+## 1 Início [inicio_lista] journey=comprar
+V||screen_state=[pronto | carregando | erro]
+E||error_code=[falha-ao-carregar | sem-conexao];block_name=[lista]
+C1|inicio_lista_categoria|filtro|category=[mercearia | padaria | tudo]
+C2|inicio_lista_produto|item-lista|product_id=[id do produto];list_position=[1]
+C3|inicio_lista_ajuda|icone|
+C4|inicio_lista_barra-inferior|aba|tab_name=[home | pedidos | conta]
+C5|inicio_lista_tentar-novamente|botao|block_name=lista
+## 3 Produto [compra_produto] journey=comprar
+V||product_id=[id do produto]
+C1|compra_produto_comprar|botao|product_id=[id do produto]
+C2|compra_produto_voltar|icone|
+## 4 Quantidade [compra_quantidade] journey=comprar
+V||
+C1|compra_quantidade_revisar|botao|quantity=[1]
+## 5 Revisar pedido [compra_revisar] journey=comprar
+V||
+C1|compra_revisar_confirmar|botao|
+C2|compra_revisar_voltar|icone|
+J|purchase|currency=BRL;value=[valor do pedido]
+## 6 Pedidos [pedidos_lista]
+V||screen_state=[com-pedidos | vazio]
+C1|pedidos_lista_pedido|item-lista|list_position=[1]
+C2|pedidos_lista_ver-produtos|botao|
+C3|pedidos_lista_barra-inferior|aba|tab_name=[home | pedidos | conta]
+## 8 Conta [conta_inicio]
+V||
+C1|conta_inicio_endereco|item-lista|
+C2|conta_inicio_apagar-historico|item-lista|
+C3|conta_inicio_barra-inferior|aba|tab_name=[home | pedidos | conta]
+## 9 Endereço · CEP [endereco_cep] journey=cadastrar-endereco
+V||step=1
+C1|endereco_cep_continuar|botao|
+## 10 Endereço · número [endereco_numero] journey=cadastrar-endereco
+V||step=2
+C1|endereco_numero_continuar|botao|
+## 11 Endereço · conferir [endereco_conferir] journey=cadastrar-endereco
+V||step=3
+C1|endereco_conferir_salvar-endereco|botao|
+J|address_saved|
+## 12 Apagar histórico [conta_apagar-historico]
+V||
+C1|conta_apagar-historico_apagar|botao|
+C2|conta_apagar-historico_manter|botao|

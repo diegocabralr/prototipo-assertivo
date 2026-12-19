@@ -1,0 +1,2 @@
+/* Aba Telas (.pt-): as linhas e os grupos vêm de PAINEL.ui; a tela aberta usa aria-current */
+[data-pt=tela][aria-current=true]{font-weight:var(--forte,600)}

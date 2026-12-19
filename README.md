@@ -1,30 +1,23 @@
-# Protótipo assertivo
+# build-prototype
 
-Skill para o Claude que transforma um fluxo mapeado no Figma em um protótipo navegável de app de celular, em um único arquivo HTML. Feita para designers, sem precisar programar.
+Plugin do Claude Code que transforma dois arquivos do Figma, o **design system** e o **protótipo**, em um protótipo navegável de app de celular. Sai um único `index.html` que abre em qualquer navegador, com dados que mudam, campos que funcionam, painel de configuração, user flow, sitemap, métricas e testes. Feito para designers, sem precisar programar.
 
-## O que você recebe
+## O que tem aqui
 
-1. **Rascunho clicável:** as suas telas do Figma com as áreas de toque por cima, para conferir o fluxo e achar o que falta.
-2. **Protótipo:** as telas refeitas em código, com dados que mudam, campos que funcionam, rolagem e mais de um idioma, se você quiser. Abre no navegador do computador ou do celular, sem instalar nada.
+| Caminho | O que é |
+|---|---|
+| `.claude-plugin/` | Manifesto do plugin e do marketplace |
+| `skills/build-prototype/` | A skill: o processo que o Claude segue, guias (`references/`) e scripts |
+| `commands/` | Comandos `/novo-prototipo`, `/ligar-telas`, `/revisar-ds` e `/publicar` |
+| `template/` | O modelo de projeto: motor, painel, user flow, sitemap, métricas, testes e publicação. Vem com um app de exemplo neutro (um mercado de bairro) |
 
-No caminho, a skill aponta ligações sem destino, telas sem volta e números que não batem. No fim, confere o protótipo com toques reais e compara cada tela com a imagem do Figma.
+## Instalar o plugin
 
-Também simula conversas com IA e serve só para revisar as ligações de um fluxo, se for isso que você precisa.
+No Claude Code:
 
-## Instalar
-
-No Claude Code, copie a skill para a sua pasta de skills.
-
-Windows (PowerShell):
-
-```powershell
-git clone https://github.com/diegocabralr/prototipo-assertivo "$env:USERPROFILE\.claude\skills\prototipo-assertivo"
 ```
-
-Mac ou Linux:
-
-```bash
-git clone https://github.com/diegocabralr/prototipo-assertivo ~/.claude/skills/prototipo-assertivo
+/plugin marketplace add diegocabralr/prototipo-assertivo
+/plugin install build-prototype --marketplace diegocabralr/prototipo-assertivo
 ```
 
 Depois, abra uma nova conversa.
@@ -32,34 +25,53 @@ Depois, abra uma nova conversa.
 ### O que precisa ter
 
 - Node 22 ou mais novo
-- Chrome ou Edge
-- Conector do Figma ligado no Claude. Sem ele, dá para começar com as telas exportadas em PNG e a descrição do que cada botão faz.
+- Chrome, Chromium ou Edge (os testes usam o navegador instalado)
+- Conector do Figma ligado no Claude
 
-## Usar
+## Começar um projeto
 
-Mande o link da tela onde o fluxo começa e complete:
+```
+/novo-prototipo <link do design system no Figma> <link do protótipo no Figma> Nome do app
+```
 
-> Quero transformar este fluxo em protótipo navegável: [link do Figma].
-> Quem vai ver: [clientes em teste, diretoria, time].
-> O que não pode faltar: [os dois ou três caminhos principais].
-> Fica de fora: [o que aparece na tela e não precisa funcionar].
+O Claude lê os tokens e componentes do DS, lê as telas e ligações do protótipo, cria a pasta do projeto e entrega primeiro um **rascunho clicável** com as perguntas sobre o que falta. Depois do seu ok, refaz as telas em código com as peças do DS.
 
-Para só revisar o fluxo: "confere as ligações deste fluxo".
+Para ver no computador: `node tools/servir.mjs` dentro da pasta do projeto e abra o endereço que ele mostrar.
 
-O [guia para quem desenha](references/guia-do-designer.md) mostra como preparar o arquivo do Figma e como pedir ajustes.
+| Comando | Quando usar |
+|---|---|
+| `/novo-prototipo` | Começar um protótipo a partir dos dois arquivos do Figma |
+| `/ligar-telas` | Refazer as ligações com o Figma, achar telas sem entrada e ligações quebradas, atualizar user flow e sitemap |
+| `/revisar-ds` | Conferir cada componente codado contra o DS e corrigir o que destoa |
+| `/publicar` | Regressivo, montagem e envio ao GitHub e à Vercel |
+
+O [guia para quem desenha](skills/build-prototype/references/guia-do-designer.md) mostra como preparar o arquivo do Figma e como pedir ajustes.
+
+## Usar só o template, sem o plugin
+
+```bash
+git clone https://github.com/diegocabralr/prototipo-assertivo
+cp -r prototipo-assertivo/template meu-prototipo
+cd meu-prototipo
+node tools/montar.mjs        # gera index.html
+node tools/servir.mjs        # abre no navegador
+node tools/limpar-exemplo.mjs  # tira o app de exemplo quando for começar o seu
+```
+
+`template/README.md` explica o motor e `template/COMO-FAZER.md` como fazer telas, estados e cenários.
+
+## O que vem no protótipo
+
+- **Painel Configurar protótipo** (lateral): abas Estado, Cenários, Telas e Métricas, busca com ⌘K, personas e o contexto da tela atual.
+- **User flow e sitemap**: visões Graph, Telas e Caminhos, busca que foca o mapa, caminho entre duas telas e rotas com link.
+- **Métricas**: `MET.track` com destino plugável e conferência das métricas do mapa.
+- **Testes**: regras de dados, conferência com toques reais e fotos, robô que toca os botões, simulação de personas e matriz de tamanhos de tela.
+- **Carregamento e erro** por componente (skeleton), transição suave entre etapas.
+- **Publicação** na Vercel pela pasta `site/`.
 
 ## Limites
 
-- É para apps de celular. Não desenha a versão de tablet ou de computador do produto.
-- É protótipo, não app de produção. Os dados são fictícios, sem login nem pagamento reais.
+- É para apps de celular.
+- É protótipo, não app de produção: dados fictícios, sem login nem pagamento reais.
 - O arquivo do Figma é só lido, a não ser que você peça uma alteração.
 - Confira nomes, valores e marca antes de compartilhar: publicar deixa as telas acessíveis a quem tiver o link.
-
-## O que há no repositório
-
-| Caminho | Conteúdo |
-|---|---|
-| `SKILL.md` | O processo que o Claude segue |
-| `references/` | Guias de leitura do Figma, fidelidade, movimento, conversa, conferência e publicação |
-| `scripts/` | Leitor do Figma e criação de um projeto novo |
-| `assets/` | Base do protótipo e ferramentas de montagem e teste |
